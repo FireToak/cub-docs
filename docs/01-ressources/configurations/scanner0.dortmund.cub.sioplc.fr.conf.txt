@@ -1,0 +1,32 @@
+<VirtualHost *:80>
+    ServerName scanner0.dortmund.cub.sioplc.fr
+    Redirect permanent / https://scanner0.dortmund.cub.sioplc.fr
+</VirtualHost>
+
+<VirtualHost *:443>
+        ServerAdmin postmaster@dortmund.cub.sioplc.fr
+        ServerName scanner0.dortmund.cub.sioplc.fr
+        DocumentRoot /var/www/scanner0.dortmund.cub.sioplc.fr
+
+        SSLEngine on
+        SSLCertificateFile /etc/apache2/certs/web0.crt
+        SSLCertificateKeyFile /etc/apache2/certs/web0.key
+        SSLOptions StrictRequire
+        SSLProtocol TLSv1.3
+        SSLHonorCipherOrder on
+        SSLCompression off
+
+        <Directory /var/www/scanner0.dortmund.cub.sioplc.fr/>
+                Options -Indexes
+                AllowOverride None
+
+                <RequireAll>
+                        Require ip 192.168.4.192/28
+
+                        AuthType Basic
+                        AuthName "Accès restreint"
+                        AuthUserFile /etc/apache2/auth/scanner0.dortmund.cub.sioplc.fr/.htpasswd
+                        Require valid-user
+                </RequireAll>
+        </directory>
+</VirtualHost>

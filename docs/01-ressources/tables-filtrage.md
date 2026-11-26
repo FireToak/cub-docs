@@ -19,4 +19,4 @@
 
 ## 2. Tables de filtrage
 
-[CUB - Tables de filtrage (.xlsx)](./documents/cub-table-filtrage.xlsx)
+[CUB - Tables de filtrage (.xlsx)](https://kdrive.infomaniak.com/app/share/831857/517af959-8876-4be9-87aa-650023a1daa1)
