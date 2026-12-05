@@ -1,0 +1,40 @@
+$TTL 43200
+dortmund.cub.sioplc.fr. IN SOA ns0.dortmund.cub.sioplc.fr. postmaster.dortmund.cub.sioplc.fr. (
+    2026120300  ; Serial
+    1D          ; Refresh
+    1H          ; Retry
+    1W          ; Expire
+    3H )        ; Negative Cache TTL
+
+; Serveurs de noms
+dortmund.cub.sioplc.fr.  IN  NS  ns0.dortmund.cub.sioplc.fr.
+dortmund.cub.sioplc.fr.  IN  NS  ns1.dortmund.cub.sioplc.fr.
+
+; Serveurs de noms pour Windows
+local.dortmund.cub.sioplc.fr. IN NS ad0.local.dortmund.cub.sioplc.fr.
+; local.dortmund.cub.sioplc.fr. IN NS ad1.local.dortmund.cub.sioplc.fr.
+
+; Enregistrements A
+ns0              300  IN  A     192.36.4.10
+ns1              300  IN  A     192.36.4.11
+dns0             300  IN  A     192.168.4.10
+dns1             300  IN  A     192.168.4.11
+web0             300  IN  A     192.36.4.20
+web1             300  IN  A     192.36.4.21
+bastion0         300  IN  A     192.168.4.210
+bastion1         300  IN  A     192.168.4.211
+wac0             300  IN  A     192.168.4.5
+wac1             300  IN  A     192.168.4.6
+pki0             300  IN  A     192.168.4.124
+pki1             300  IN  A     192.168.4.125
+ad0.local        300  IN  A     192.168.4.1
+ad1.local        300  IN  A     192.168.4.2
+dhcp0            300  IN  A     192.168.4.3
+dhcp1            300  IN  A     192.168.4.4
+stormshield      300  IN  A     192.168.4.205
+
+; Enregistrements CNAME
+www0       300  IN  CNAME web0
+www1       300  IN  CNAME web1
+scanner0   300  IN  CNAME web0
+scanner1   300  IN  CNAME web1
