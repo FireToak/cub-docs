@@ -8,7 +8,7 @@
 
 - **Auteur :** Louis MEDO
 - **Date :** 10/12/2026
-- **Domaine :** Sécurité / Filtrage Web (Stormshield SNS)
+- **Domaine :** Cybersécurité
 
 ---
 
