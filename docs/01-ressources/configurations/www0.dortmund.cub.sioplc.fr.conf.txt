@@ -1,0 +1,30 @@
+<VirtualHost *:80>
+    ServerName www0.dortmund.cub.sioplc.fr
+    Redirect permanent / https://www0.dortmund.cub.sioplc.fr/
+
+    ErrorLog ${APACHE_LOG_DIR}/www0_error.log
+    CustomLog ${APACHE_LOG_DIR}/www0_access.log combined
+</VirtualHost>
+
+<VirtualHost *:443>
+    ServerAdmin postmaster@dortmund.cub.sioplc.fr
+    ServerName www0.dortmund.cub.sioplc.fr
+    DocumentRoot /var/www/www0.dortmund.cub.sioplc.fr
+
+    SSLEngine on
+    SSLCertificateFile /etc/apache2/certs/web0.crt
+    SSLCertificateKeyFile /etc/apache2/certs/web0.key
+    SSLOptions StrictRequire
+    SSLProtocol TLSv1.3
+    SSLHonorCipherOrder on
+    SSLCompression off
+
+    <Directory /var/www/html/www0.dortmund.cub.sioplc.fr/>
+        Options FollowSymLinks
+        AllowOverride All
+        Require all granted
+    </Directory>
+
+    ErrorLog ${APACHE_LOG_DIR}/www0_error.log
+    CustomLog ${APACHE_LOG_DIR}/www0_access.log combined
+</VirtualHost>

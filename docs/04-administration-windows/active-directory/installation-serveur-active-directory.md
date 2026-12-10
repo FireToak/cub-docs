@@ -159,8 +159,8 @@ Install-ADDSForest `
     -CreateDnsDelegation:$false `
     -DatabasePath "C:\Windows\NTDS" `
     -DomainMode "WinThreshold" `
-    -DomainName "DOMAIN.LAN" `
-    -DomainNetbiosName "DOMAIN" `
+    -DomainName "local.dortmund.cub.sioplc.fr" `
+    -DomainNetbiosName "DORTMUND" `
     -ForestMode "WinThreshold" `
     -InstallDns:$true `
     -LogPath "C:\Windows\NTDS" `
